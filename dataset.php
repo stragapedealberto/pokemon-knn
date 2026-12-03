@@ -53,7 +53,11 @@
             $riga = fgets($file);
             $elemento = explode("," , $riga);
 
-            $elemento[13] = "<img src = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/" . $elemento[0] . ".png'>";
+            if($elemento[0] === "#"){
+                $elemento[13] = "Immagine";
+            }else{
+                $elemento[13] = "<img src = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/" . $elemento[0] . ".png'>";
+            }
 
             echo "<tr>";
             for ($i = 0; $i < count($elemento); $i++){
